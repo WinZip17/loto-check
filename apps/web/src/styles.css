@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light;
+  --loto-bg-a: #e8f2ef;
+  --loto-bg-b: #f7f3ea;
+  --loto-bg-c: #f0ebe1;
+  --loto-ink: #143028;
+  --loto-muted: #4d635a;
+  --loto-brand: #0f6b52;
+  --loto-accent: #c98912;
+  --loto-surface: rgba(255, 255, 255, 0.8);
+  --loto-surface-soft: rgba(255, 255, 255, 0.65);
+  --loto-header-bg: rgba(247, 243, 234, 0.85);
+  --loto-border: rgba(20, 48, 40, 0.08);
+  --loto-glow-a: rgba(15, 107, 82, 0.18);
+  --loto-glow-b: rgba(201, 137, 18, 0.16);
+  --loto-row-hover-filter: brightness(0.97);
+}
+
+:root[data-mantine-color-scheme='dark'] {
+  color-scheme: dark;
+  --loto-bg-a: #0f1614;
+  --loto-bg-b: #15201c;
+  --loto-bg-c: #101816;
+  --loto-ink: #e6f0eb;
+  --loto-muted: #9bb0a6;
+  --loto-brand: #3dba8f;
+  --loto-accent: #e0b14a;
+  --loto-surface: rgba(28, 38, 34, 0.88);
+  --loto-surface-soft: rgba(28, 38, 34, 0.72);
+  --loto-header-bg: rgba(18, 26, 23, 0.9);
+  --loto-border: rgba(230, 240, 235, 0.1);
+  --loto-glow-a: rgba(61, 186, 143, 0.14);
+  --loto-glow-b: rgba(224, 177, 74, 0.1);
+  --loto-row-hover-filter: brightness(1.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--loto-ink);
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, var(--loto-glow-a), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 0%, var(--loto-glow-b), transparent 50%),
+    linear-gradient(160deg, var(--loto-bg-a), var(--loto-bg-b) 55%, var(--loto-bg-c));
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.loto-surface {
+  background: var(--loto-surface);
+}
+
+.loto-surface-soft {
+  background: var(--loto-surface-soft);
+}
+
+.lottery-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(20, 48, 40, 0.12);
+}
+
+.lottery-table-row {
+  transition:
+    filter 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.lottery-table-row:hover {
+  filter: var(--loto-row-hover-filter);
+  box-shadow: inset 3px 0 0 var(--loto-brand);
+  transform: scale(1.005);
+  transform-origin: center left;
+}
+
+.lottery-mobile-item {
+  border-radius: 14px;
+  border: 1px solid var(--loto-border);
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.lottery-mobile-item:active {
+  transform: scale(0.995);
+}
+
+.lottery-mobile-summary {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  color: inherit;
+}
+
+.lottery-mobile-details {
+  padding: 0 1rem 0.95rem;
+  border-top: 1px solid var(--loto-border);
+  margin-top: 0.15rem;
+}

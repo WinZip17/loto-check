@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://svetloto.ru/sitemap.xml

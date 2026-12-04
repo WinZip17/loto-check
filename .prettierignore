@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+.expo
+apps/mobile/.expo
+apps/web/dist
+apps/api/dist
+packages/shared/dist
+pnpm-lock.yaml
+*.svg
+public

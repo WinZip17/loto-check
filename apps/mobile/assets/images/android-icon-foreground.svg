@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Svetloto foreground">
+  <defs>
+    <linearGradient id="ticket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#f3ebe0"/>
+    </linearGradient>
+    <radialGradient id="lens" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#6fd4a8"/>
+      <stop offset="55%" stop-color="#2a9f68"/>
+      <stop offset="100%" stop-color="#1a7a4e"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="240" y="200" width="456" height="568" rx="64" fill="url(#ticket)"/>
+
+  <circle cx="312" cy="328" r="32" fill="#e0362b"/>
+  <circle cx="312" cy="444" r="32" fill="#f5b820"/>
+  <circle cx="312" cy="560" r="32" fill="#2a9f68"/>
+
+  <path d="M384 244 v480" stroke="#0f6b52" stroke-width="9" stroke-dasharray="16 14" stroke-linecap="round" opacity="0.35"/>
+
+  <rect x="432" y="348" width="196" height="40" rx="20" fill="#0f6b52" opacity="0.28"/>
+  <rect x="432" y="428" width="148" height="40" rx="20" fill="#c98912" opacity="0.55"/>
+
+  <circle cx="688" cy="688" r="150" fill="#1c2024"/>
+  <circle cx="688" cy="688" r="106" fill="url(#lens)"/>
+  <circle cx="650" cy="650" r="32" fill="#b8ffe0" opacity="0.85"/>
+</svg>

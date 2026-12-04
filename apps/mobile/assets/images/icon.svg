@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Svetloto">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#148a68"/>
+      <stop offset="55%" stop-color="#0f6b52"/>
+      <stop offset="100%" stop-color="#0a4d3c"/>
+    </linearGradient>
+    <linearGradient id="ticket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#f3ebe0"/>
+    </linearGradient>
+    <radialGradient id="lens" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#6fd4a8"/>
+      <stop offset="55%" stop-color="#2a9f68"/>
+      <stop offset="100%" stop-color="#1a7a4e"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+
+  <rect x="208" y="176" width="512" height="640" rx="72" fill="url(#ticket)"/>
+
+  <circle cx="288" cy="320" r="36" fill="#e0362b"/>
+  <circle cx="288" cy="448" r="36" fill="#f5b820"/>
+  <circle cx="288" cy="576" r="36" fill="#2a9f68"/>
+
+  <path d="M368 220 v532" stroke="#0f6b52" stroke-width="10" stroke-dasharray="18 16" stroke-linecap="round" opacity="0.35"/>
+
+  <rect x="424" y="340" width="220" height="44" rx="22" fill="#0f6b52" opacity="0.28"/>
+  <rect x="424" y="428" width="164" height="44" rx="22" fill="#c98912" opacity="0.55"/>
+
+  <circle cx="720" cy="704" r="168" fill="#1c2024"/>
+  <circle cx="720" cy="704" r="118" fill="url(#lens)"/>
+  <circle cx="676" cy="662" r="36" fill="#b8ffe0" opacity="0.85"/>
+</svg>

@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: loto-postgres
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      POSTGRES_USER: ${DATABASE_USER}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+      POSTGRES_DB: ${DATABASE_NAME}
+    volumes:
+      - loto_pgdata:/var/lib/postgresql/data
+    networks:
+      - loto
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: loto-api
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      # Предпочтительно файл (JSON из Firebase), а не однострочный JSON в .env
+      FCM_SERVICE_ACCOUNT_FILE: /run/secrets/fcm-service-account.json
+    volumes:
+      - ./secrets/fcm-service-account.json:/run/secrets/fcm-service-account.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - loto
+    expose:
+      - '3000'
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_URL: ''
+    container_name: loto-web
+    restart: unless-stopped
+    networks:
+      - loto
+    expose:
+      - '80'
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: loto-nginx
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deploy/nginx/active.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certbot/www:/var/www/certbot:ro
+      - ./deploy/certbot/conf:/etc/letsencrypt:ro
+    depends_on:
+      - api
+      - web
+    networks:
+      - loto
+
+  certbot:
+    image: certbot/certbot:latest
+    container_name: loto-certbot
+    volumes:
+      - ./deploy/certbot/www:/var/www/certbot
+      - ./deploy/certbot/conf:/etc/letsencrypt
+    profiles:
+      - certbot
+
+networks:
+  loto:
+    driver: bridge
+
+volumes:
+  loto_pgdata:

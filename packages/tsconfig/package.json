@@ -1,0 +1,6 @@
+{
+  "name": "@loto/tsconfig",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Общие TypeScript-конфиги монорепо"
+}

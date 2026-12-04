@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Лотерейный светофор — суперпризы и сигналы по лотереям РФ</title>
+    <meta
+      name="description"
+      content="Сервис статистики и уведомлений по лотереям РФ: светофор суперприза, шансы, таймер до тиража и сигналы, когда выгоднее обратить внимание на тираж."
+    />
+    <meta
+      name="keywords"
+      content="лотерейный светофор, суперприз, столото, лотереи РФ, остатки сладки, рапидо старт, дважды два, уведомления о джекпоте"
+    />
+    <meta name="author" content="Лотерейный светофор" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f6b52" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('loto-color-scheme');
+          var scheme = stored === 'dark' || stored === 'light' ? stored : 'light';
+          document.documentElement.setAttribute('data-mantine-color-scheme', scheme);
+          document.documentElement.style.colorScheme = scheme;
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="canonical" href="https://svetloto.ru/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167x167.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Светофор" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Лотерейный светофор" />
+    <meta property="og:url" content="https://svetloto.ru/" />
+    <meta property="og:title" content="Лотерейный светофор — суперпризы и сигналы по лотереям РФ" />
+    <meta
+      property="og:description"
+      content="Следите за суперпризами: цвет строки — сигнал выгоды, рядом шансы и таймер до тиража. Настройте пороги и получайте уведомления."
+    />
+    <meta property="og:image" content="https://svetloto.ru/og-image.png" />
+    <meta property="og:image:alt" content="Лотерейный светофор — билет и зелёный сигнал" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Лотерейный светофор — суперпризы и сигналы по лотереям РФ" />
+    <meta
+      name="twitter:description"
+      content="Светофор суперприза, шансы, таймер и уведомления по лотереям Столото."
+    />
+    <meta name="twitter:image" content="https://svetloto.ru/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://svetloto.ru/#website",
+            "url": "https://svetloto.ru/",
+            "name": "Лотерейный светофор",
+            "description": "Статистика и уведомления по лотереям РФ: светофор суперприза, шансы и таймер до тиража.",
+            "inLanguage": "ru-RU",
+            "publisher": { "@id": "https://svetloto.ru/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://svetloto.ru/#organization",
+            "name": "Лотерейный светофор",
+            "url": "https://svetloto.ru/",
+            "logo": "https://svetloto.ru/favicon.svg"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

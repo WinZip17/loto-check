@@ -1,0 +1,30 @@
+---
+description: Карта проекта «Лотерейный светофор» — scope, стек, этапы
+alwaysApply: true
+---
+
+# Лотерейный светофор — обзор для AI
+
+Публичное имя: **Лотерейный светофор** (repo: `loto-check`).  
+Карта: `AGENTS.md`. Подробности: `docs/` (старт: `docs/README.md`, `docs/ai-guide.md`).  
+Mobile: Expo MVP (готово, `docs/mobile.md`); Android FCM в native APK; без админки. iOS/APNs — бэклог.
+
+## Scope (актуально)
+
+- Runtime-каталог лотерей: БД `lottery_configs`; `code` = `stolotoName`
+- Сид из `@loto/shared` только при первом insert; шанс — число `oddsDenominator`, на UI форматируется и бюджетный шанс считается от `betCost`
+- Стартовый сид: ostatki-sladki, dvazhdydva, rapido2 (пороги см. AGENTS/docs)
+- Персональные пороги + notify yellow/green + `hiddenOnHome`; гости — пороги каталога
+- Socket: `games:updated`; `lottery:signal` public=green, user=yellow|green (`source`)
+- Android push (FCM HTTP v1): те же personal yellow/green; тумблер `pushEnabled` в профиле; `FCM_SERVICE_ACCOUNT_JSON`
+- Live `remainingSeconds` в REST; РФ; UI русский; REST данные / Socket только сигналы
+- Админка: users, lotteries (edit по одной строке), ingestion (super_admin)
+- Mobile Expo Go: user-parity с web (список/auth/профиль/тосты/тема); офлайн `/offline` + кэш списка; logout только 401/403; push только в native APK
+- Демо-деплой: `docs/deploy.md`, `scripts/pack-and-upload.bat` → Docker на VPS
+
+## Вне scope (без запроса)
+
+iOS/APNs (бэклог), red-сокет, сложные кастом-условия, i18n, Turborepo/Nx.
+## Структура
+
+`apps/api`, `apps/web`, `apps/mobile`, `packages/shared`, `docs/`.

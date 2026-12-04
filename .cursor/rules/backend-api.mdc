@@ -1,0 +1,26 @@
+---
+description: NestJS API — модули, каталог БД, REST vs Socket
+globs: apps/api/**/*
+alwaysApply: false
+---
+
+# Backend (`apps/api`)
+
+Стек: NestJS, TypeORM, PostgreSQL, JWT, Socket.io, Swagger, ingestion.  
+Docs: `docs/api.md`, `docs/domain-catalog.md`, `docs/database.md`.
+
+## Модули
+
+Health, Auth, Users, LotteryCatalog, Lotteries, Games, Ingestion, Notifications, Realtime, Admin.
+
+## Правила
+
+- Данные/CRUD — REST; Socket.io — только сигналы
+- Каталог runtime — `lottery_configs`; shared — сид + validate/odds helpers
+- `code` = `stolotoName`; legacy codes мигрировать в settings
+- REST `remainingSeconds` — живой
+- `GET /api/lotteries`: JWT → личные пороги; `oddsDenominator` (число); бюджетный шанс на клиенте
+- Admin lotteries: admin правит всё кроме `isReady`; super — всё; ready-поля обязательны
+- Ingestion config/run — только `super_admin`
+- `games:updated` без тела; `lottery:signal` с `source` public|user
+- Секреты — env; ошибки — на русском

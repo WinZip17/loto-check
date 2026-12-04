@@ -1,0 +1,19 @@
+---
+description: Expo mobile — готово (MVP + Android FCM); iOS/APNs — бэклог
+globs: apps/mobile/**/*
+alwaysApply: false
+---
+
+# Mobile (`apps/mobile`)
+
+**Выполнено:** Expo MVP (список, auth, профиль, socket-тосты, тема, офлайн) + Android FCM в native APK.
+Документация: `docs/mobile.md`. Карта: `AGENTS.md`.
+
+iOS / APNs — бэклог на дальнюю перспективу (без явного запроса не начинать).
+
+## Правила
+
+- Те же REST и socket-контракты, что web (user-parity; без админки на mobile)
+- Android FCM — в продукте; iOS push / APNs — бэклог
+- UI на русском; каталог лотерей с API (не хардкод порогов)
+- Logout только при 401/403; офлайн-экран + кэш — см. `docs/mobile.md`

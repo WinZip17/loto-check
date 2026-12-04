@@ -1,0 +1,24 @@
+---
+description: React web — Mantine, таблица, админка, шансы с API
+globs: apps/web/**/*
+alwaysApply: false
+---
+
+# Web (`apps/web`)
+
+Стек: React, Vite, Mantine, Zustand, React Router, socket.io-client. Импорты `@/`.  
+Docs: `docs/web.md`, `docs/admin.md`.
+
+## Экраны
+
+- `/` — таблица (светофор, шансы с API, таймер, Stoloto)
+- `/lotteries/:stolotoName`, `/login`, `/register`, `/profile`
+- `/admin/users`, `/admin/lotteries` (edit одной строки, иконки), `/admin/ingestion`
+
+## Правила
+
+- UI русский; бренд «Лотерейный светофор»
+- Шансы: с API приходит `oddsDenominator`; «1 билет» и «на 1000 ₽» считает клиент (`formatOddsRatio` / бюджет от `betCost`)
+- Гости видят лотереи; профиль и админка — по ролям
+- Авторизованный клиент игнорирует `lottery:signal` с `source: "public"`
+- Shared: валидация порогов, роли, socket-константы — не дублировать каталог для списка

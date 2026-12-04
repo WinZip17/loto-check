@@ -1,0 +1,20 @@
+---
+description: Shared — сид лотерей, валидация, socket, email (не runtime-каталог)
+globs: packages/shared/**/*
+alwaysApply: false
+---
+
+# Shared (`packages/shared`)
+
+Docs: `docs/shared.md`. Runtime-каталог — БД; здесь сид и общие хелперы.
+
+## Держать здесь
+
+- `LOTTERIES` (сид): stolotoName, URL, пороги, superPrizeFields, isReady
+- `resolveTrafficLight`, `validateUserLotteryThresholds`, defaults notify
+- формулы шансов для сида (`formatOddsRatio`, …)
+- `SocketEvents` / `SocketRooms` / `LotterySignalPayload` (+ `source`)
+- Email ru-кластер; роли; дефолты ingestion
+
+Не считать shared единственным runtime-источником готовых лотерей.  
+Не дублировать эти хелперы/контракты в apps/* — импорт из shared.

@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+build/
+coverage/
+.turbo/
+.expo/
+apps/mobile/.expo/
+apps/web/dist/
+apps/api/dist/
+
+# Env
+.env
+.env.*
+!.env.example
+!**/.env.example
+!.env.production.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Misc
+*.tsbuildinfo
+.cache/
+tmp/
+temp/
+
+# Deploy / secrets
+.env.production
+secrets/
+!secrets/.gitkeep
+deploy/upload.config.bat
+deploy/upload.config.sh
+deploy/certbot/conf/**
+!deploy/certbot/conf/.gitkeep
+deploy/certbot/www/**
+!deploy/certbot/www/.gitkeep
+deploy/nginx/active.conf
+*.deploy.tgz

@@ -1,0 +1,67 @@
+# Черновик CI/CD для GitHub Actions.
+# Включается, когда репозиторий появится на GitHub и будут настроены secrets.
+#
+# Secrets (Settings → Secrets and variables → Actions):
+#   VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_DIR (например /opt/loto-check), VPS_PORT (опционально)
+#
+# Сейчас деплой с Windows: scripts/pack-and-upload.bat (без GitHub).
+# Этот workflow повторяет ту же идею: rsync/scp кода → remote scripts/deploy.sh
+# Сборка образов — на VPS (как вы просили).
+
+name: Deploy to VPS
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          PORT="${VPS_PORT:-22}"
+          ssh-keyscan -p "$PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Sync code (без .git и секретов)
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_DIR: ${{ secrets.VPS_DIR }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+        run: |
+          set -euo pipefail
+          PORT="${VPS_PORT:-22}"
+          ARCHIVE=/tmp/loto-check-deploy.tgz
+          : > /tmp/loto-files.txt
+          while IFS= read -r f || [[ -n "$f" ]]; do
+            [[ -z "$f" ]] && continue
+            if [[ -e "$f" || -L "$f" ]]; then
+              printf '%s\n' "$f" >> /tmp/loto-files.txt
+            fi
+          done < <(git ls-files -co --exclude-standard)
+          tar -czf "$ARCHIVE" \
+            --exclude='.git' \
+            --exclude='.env.production' \
+            --exclude='deploy/upload.config.bat' \
+            --exclude='deploy/upload.config.sh' \
+            -T /tmp/loto-files.txt
+          ssh -p "$PORT" "${VPS_USER}@${VPS_HOST}" "mkdir -p '${VPS_DIR}'"
+          scp -P "$PORT" "$ARCHIVE" "${VPS_USER}@${VPS_HOST}:${VPS_DIR}/loto-check-deploy.tgz"
+          ssh -p "$PORT" "${VPS_USER}@${VPS_HOST}" \
+            "cd '${VPS_DIR}' && tar -xzf loto-check-deploy.tgz && rm -f loto-check-deploy.tgz && chmod +x scripts/*.sh && bash scripts/deploy.sh"
